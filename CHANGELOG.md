@@ -3,7 +3,7 @@
 ## 0.20.0 / 2026-12-01
 
 - [FEATURE] Add opt-in `google.projects.filter-refresh-interval` to refresh the matching Google Cloud projects without restarting the exporter. #540
-- [BUGFIX] Rebuild the container images with an updated CA bundle that removes the affected emSign ECC Root CA - G3 and Comodo AAA Certificate Services trust anchors. #563
+- [SECURITY] Container images: Update CA certificates to distrust "emSign ECC Root CA - G3" and "Comodo AAA Services root" following the compromise of eMudhra intermediate CA private keys. #563
 
 ## 0.19.0 / 2026-06-05
 
