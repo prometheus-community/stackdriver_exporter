@@ -1,5 +1,10 @@
 ## master / unreleased
 
+## 0.20.0 / 2026-12-01
+
+- [FEATURE] Add opt-in `google.projects.filter-refresh-interval` to refresh the matching Google Cloud projects without restarting the exporter. #540
+- [BUGFIX] Rebuild the container images with an updated CA bundle that removes the affected emSign ECC Root CA - G3 and Comodo AAA Certificate Services trust anchors. #563
+
 ## 0.19.0 / 2026-06-05
 
 - [FEATURE] Add `google.universe-domain` flag to specify the Google Cloud universe to use. #430
