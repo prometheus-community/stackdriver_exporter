@@ -1,5 +1,10 @@
 ## master / unreleased
 
+## 0.20.0 / 2026-12-01
+
+- [FEATURE] Add opt-in `google.projects.filter-refresh-interval` to refresh the matching Google Cloud projects without restarting the exporter. #540
+- [SECURITY] Container images: Update CA certificates to distrust "emSign ECC Root CA - G3" and "Comodo AAA Services root" following the compromise of eMudhra intermediate CA private keys. #563
+
 ## 0.19.0 / 2026-06-05
 
 - [FEATURE] Add `google.universe-domain` flag to specify the Google Cloud universe to use. #430
