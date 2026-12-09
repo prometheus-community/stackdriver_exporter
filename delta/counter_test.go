@@ -81,4 +81,30 @@ var _ = Describe("Counter", func() {
 		metrics := store.ListMetrics(descriptor.Name)
 		Expect(len(metrics)).To(Equal(0))
 	})
+
+	It("keeps counters apart when label values contain separator characters", func() {
+		first := &collectors.ConstMetric{
+			FqName:         "counter_name",
+			LabelKeys:      []string{"a"},
+			ValueType:      1,
+			Value:          1,
+			LabelValues:    []string{"x|b:y"},
+			ReportTime:     time.Now().Truncate(time.Second),
+			CollectionTime: time.Now().Truncate(time.Second),
+		}
+		second := &collectors.ConstMetric{
+			FqName:         "counter_name",
+			LabelKeys:      []string{"a", "b"},
+			ValueType:      1,
+			Value:          2,
+			LabelValues:    []string{"x", "y"},
+			ReportTime:     time.Now().Truncate(time.Second).Add(time.Second),
+			CollectionTime: time.Now().Truncate(time.Second),
+		}
+
+		store.Increment(descriptor, first)
+		store.Increment(descriptor, second)
+
+		Expect(len(store.ListMetrics(descriptor.Name))).To(Equal(2))
+	})
 })
