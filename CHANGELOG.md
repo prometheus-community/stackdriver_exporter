@@ -1,5 +1,7 @@
 ## master / unreleased
 
+- [BUGFIX] Do not cache a metric descriptor listing that failed part way through. #572
+
 ## 0.20.0 / 2026-12-01
 
 - [FEATURE] Add opt-in `google.projects.filter-refresh-interval` to refresh the matching Google Cloud projects without restarting the exporter. #540
