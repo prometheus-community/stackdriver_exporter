@@ -91,4 +91,32 @@ var _ = Describe("HistogramStore", func() {
 		metrics := store.ListMetrics(descriptor.Name)
 		Expect(len(metrics)).To(Equal(0))
 	})
+
+	It("keeps histograms apart when label values contain separator characters", func() {
+		first := &collectors.HistogramMetric{
+			FqName:         "histogram_name",
+			LabelKeys:      []string{"a"},
+			Sum:            10,
+			Count:          100,
+			Buckets:        map[float64]uint64{bucketKey: bucketValue},
+			LabelValues:    []string{"x|b:y"},
+			ReportTime:     time.Now().Truncate(time.Second),
+			CollectionTime: time.Now().Truncate(time.Second),
+		}
+		second := &collectors.HistogramMetric{
+			FqName:         "histogram_name",
+			LabelKeys:      []string{"a", "b"},
+			Sum:            20,
+			Count:          200,
+			Buckets:        map[float64]uint64{bucketKey: bucketValue},
+			LabelValues:    []string{"x", "y"},
+			ReportTime:     time.Now().Truncate(time.Second).Add(time.Second),
+			CollectionTime: time.Now().Truncate(time.Second),
+		}
+
+		store.Increment(descriptor, first)
+		store.Increment(descriptor, second)
+
+		Expect(len(store.ListMetrics(descriptor.Name))).To(Equal(2))
+	})
 })
