@@ -14,10 +14,8 @@
 package delta
 
 import (
-	"fmt"
 	"log/slog"
 	"sort"
-	"strings"
 	"sync"
 	"time"
 
@@ -89,13 +87,15 @@ func toHistogramKey(hist *collectors.HistogramMetric) uint64 {
 	}
 	sort.Strings(keysCopy)
 
-	var keyParts []string
-	for _, k := range keysCopy {
-		keyParts = append(keyParts, fmt.Sprintf("%s:%s", k, labels[k]))
-	}
-	hashText := fmt.Sprintf("%s|%s", hist.FqName, strings.Join(keyParts, "|"))
 	h := hash.New()
-	h = hash.Add(h, hashText)
+	h = hash.Add(h, hist.FqName)
+	h = hash.AddByte(h, hash.SeparatorByte)
+	for _, k := range keysCopy {
+		h = hash.Add(h, k)
+		h = hash.AddByte(h, hash.SeparatorByte)
+		h = hash.Add(h, labels[k])
+		h = hash.AddByte(h, hash.SeparatorByte)
+	}
 
 	return h
 }
